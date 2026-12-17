@@ -128,6 +128,12 @@ describe('AssessmentMarkdown', () => {
       expect(lines.split('\n')[1]).toBe('  CI             left out: built on GitLab')
     })
 
+    it('prints no settings assessed for a dimension with no rows', () => {
+      const lines = AssessmentMarkdown.renderCounts(assessmentOf(dimension('ESLint', [])), 'r.md')
+
+      expect(lines.split('\n')[1]).toBe('  ESLint         no settings assessed')
+    })
+
     it('ends with Written to and the path', () => {
       const lines = AssessmentMarkdown.renderCounts(
         assessmentOf(),

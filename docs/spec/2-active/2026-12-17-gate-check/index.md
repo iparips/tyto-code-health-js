@@ -13,7 +13,7 @@ Active.
 | ------------ | ---------- | -------------------------------------------- |
 | Requirements | 2026-12-17 | 9: 7 fixed, 2 parked (D7, D8, both resolved) |
 | Design       | 2026-12-17 | 9: 8 fixed, 1 rejected                       |
-| Build        | no         |                                              |
+| Build        | 2026-12-17 | 6: 5 fixed, 1 parked (D9)                    |
 
 A command in tyto-code-health that assesses a TypeScript repo against the recommended quality gates, locally and in CI, setting by setting beside the recommendation.
 
@@ -36,7 +36,7 @@ A command in tyto-code-health that assesses a TypeScript repo against the recomm
 - [2-design/8-interfaces-eslint-rules.md](2-design/8-interfaces-eslint-rules.md) - the classes in its eslint-rules subfolder
 - [2-design/9-docs.md](2-design/9-docs.md) - replacement text for the README, docs and the sample's comment
 - [2-design/10-tasks.md](2-design/10-tasks.md) - the build order and every site the change touches
-- [2-design/11-decisions.md](2-design/11-decisions.md) - no decisions; the design's assumptions
+- [2-design/11-decisions.md](2-design/11-decisions.md) - D9, parked by the build review, and the design's assumptions
 - [2-design/unit-tests/1-index.md](2-design/unit-tests/1-index.md) - the unit-test plan: its conventions and file list
 - [2-design/unit-tests/2-runner.md](2-design/unit-tests/2-runner.md) - RunArguments, ReportConfig and the bin
 - [2-design/unit-tests/3-facts-and-package-json.md](2-design/unit-tests/3-facts-and-package-json.md) - RepoFacts and PackageJsonChecks
@@ -50,3 +50,5 @@ A command in tyto-code-health that assesses a TypeScript repo against the recomm
 - [3-build/1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [3-build/2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session, run at the build's handover
 - [3-build/3-handoff-to-review.md](3-build/3-handoff-to-review.md) - the builder's departures, findings cleared and end-to-end results
+- [3-build/4-review.md](3-build/4-review.md) - the build review's findings and their outcomes
+- [3-build/review-test-coverage/1-index.md](3-build/review-test-coverage/1-index.md) - what the tests reach, by production method, and the gaps left

@@ -91,6 +91,16 @@ describe('CiChecks', () => {
       expect(comparisonOf(CiChecks.examine(factsWith(steps)), 'setup-bun-from-pin')).toBe('looser')
     })
 
+    it('shows the pinned setup-bun beside the recommendation when an unpinned one comes first', () => {
+      const steps = [{ ...SETUP_BUN, with: { 'bun-version': 'latest' } }, SETUP_BUN]
+
+      const row = CiChecks.examine(factsWith(steps)).rows.find(
+        (candidate) => candidate.setting === 'setup-bun-from-pin',
+      )
+
+      expect([row.repo, row.comparison]).toEqual(['{"bun-version-file":"package.json"}', 'matches'])
+    })
+
     it('returns every row absent with no workflows', () => {
       const dimension = CiChecks.examine({ workflows: [] })
 

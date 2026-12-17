@@ -47,6 +47,15 @@ describe('RepoFacts', () => {
       })
     })
 
+    it('returns the fallow config name and hasReportConfig true with .fallowrc.jsonc and report.config.mjs at the root', () => {
+      writeFileSync(join(root, '.fallowrc.jsonc'), '{}')
+      writeFileSync(join(root, 'report.config.mjs'), 'export default {}')
+
+      const facts = RepoFacts.read(root, packageDir)
+
+      expect([facts.fallowConfig, facts.hasReportConfig]).toEqual(['.fallowrc.jsonc', true])
+    })
+
     it('returns null packageJson for a package.json that does not parse', () => {
       writeFileSync(join(root, 'package.json'), '{ not json')
 

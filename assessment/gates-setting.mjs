@@ -72,7 +72,9 @@ export class GatesSetting {
   }
 
   static noteUnmatchedRules(dimension, gates) {
-    if (dimension.id !== 'eslint' || dimension.leftOut !== null) return dimension
+    // With no rows, ESLint or the sample did not load, and a dimension note already says so.
+    const isAssessed = dimension.leftOut === null && dimension.rows.length > 0
+    if (dimension.id !== 'eslint' || !isAssessed) return dimension
     const settings = new Set(dimension.rows.map((row) => row.setting))
     const unmatched = Object.keys(gates).filter(
       (key) => key.startsWith('eslint/') && !settings.has(key.slice('eslint/'.length)),

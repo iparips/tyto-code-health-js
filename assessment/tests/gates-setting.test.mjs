@@ -106,5 +106,13 @@ describe('GatesSetting', () => {
         'gates names eslint/no-such-rule, which the recommended config does not set.',
       ])
     })
+
+    it('adds no note to an eslint dimension with no rows when eslint/no-such-rule is recorded', () => {
+      const [eslint] = GatesSetting.markLeftOut([dimension('eslint', [])], {
+        'eslint/no-such-rule': 'why',
+      })
+
+      expect(eslint.notes).toEqual([])
+    })
   })
 })

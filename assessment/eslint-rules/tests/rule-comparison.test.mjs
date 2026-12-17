@@ -26,6 +26,10 @@ describe('RuleComparison', () => {
       expect(RuleComparison.compare(MAX_LINES(120), MAX_LINES(120))).toBe('matches')
     })
 
+    it('returns stricter for equal options at error against warn', () => {
+      expect(RuleComparison.compare([2, 4], [1, 4])).toBe('stricter')
+    })
+
     it('returns stricter for max-params 3 against 4', () => {
       expect(RuleComparison.compare([2, 3], [2, 4])).toBe('stricter')
     })

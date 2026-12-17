@@ -57,9 +57,10 @@ export class CiChecks {
   static judgeSetupBun(steps) {
     const setups = steps.filter((step) => step.uses?.startsWith(SETUP_BUN) ?? false)
     const comparison = CiChecks.compareSetupBun(setups)
+    const shown = setups.find(CiChecks.isPinned) ?? setups[0]
     return AssessmentRow.build({
       setting: 'setup-bun-from-pin',
-      repo: setups.length === 0 ? 'absent' : JSON.stringify(setups[0].with ?? {}),
+      repo: shown === undefined ? 'absent' : JSON.stringify(shown.with ?? {}),
       recommended: '{"bun-version-file":"package.json"}',
       comparison,
       recommendation: comparison === 'matches' ? '' : PIN_BUN,
@@ -68,8 +69,11 @@ export class CiChecks {
 
   static compareSetupBun(setups) {
     if (setups.length === 0) return 'absent'
-    const isPinned = (step) => step.with?.['bun-version-file'] === 'package.json'
-    return setups.some(isPinned) ? 'matches' : 'looser'
+    return setups.some(CiChecks.isPinned) ? 'matches' : 'looser'
+  }
+
+  static isPinned(step) {
+    return step.with?.['bun-version-file'] === 'package.json'
   }
 
   static judgeReportStep(steps) {

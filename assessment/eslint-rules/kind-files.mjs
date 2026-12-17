@@ -16,18 +16,15 @@ export class KindFiles {
     const files = KindFiles.listInScope(root, settings)
     const isTest = (path) => ScopeFiles.isTest(path, settings.testFiles)
     const test = files.find(isTest) ?? null
+    const sources = files.filter((path) => !isTest(path))
     return [
-      KindFiles.pickSource(
-        'source .ts',
-        files.filter((path) => !isTest(path)),
-        '.ts',
-      ),
-      KindFiles.pickSource(
-        'source .tsx',
-        files.filter((path) => !isTest(path)),
-        '.tsx',
-      ),
-      { kind: 'test', file: test, samplePath: `${SAMPLE_PATHS.test}${extname(test ?? '.ts')}` },
+      KindFiles.pickSource('source .ts', sources, '.ts'),
+      KindFiles.pickSource('source .tsx', sources, '.tsx'),
+      {
+        kind: 'test',
+        file: test,
+        samplePath: `${SAMPLE_PATHS.test}${test === null ? '.ts' : extname(test)}`,
+      },
     ]
   }
 

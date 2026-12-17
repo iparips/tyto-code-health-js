@@ -42,28 +42,36 @@ export class EslintRuleSets {
   }
 
   // ESLint loads each config once, so a failure would repeat across kinds; the Set notes it once.
+  // Notes gather in kind order, not finishing order, so two runs write the same file.
   static async readKinds(root, kindFiles, eslints) {
-    const notes = new Set()
-    const kinds = await Promise.all(
+    const results = await Promise.all(
       kindFiles.map(async ({ kind, file, samplePath }) => ({
         kind,
         file,
-        repoRules: await EslintRuleSets.readRepoRules(eslints.repo, root, file, notes),
+        repo: await EslintRuleSets.readRepoRules(eslints.repo, root, file),
         recommendedRules: await EslintRuleSets.resolve(eslints.recommended, root, samplePath),
       })),
     )
+    const kinds = results.map(({ kind, file, repo, recommendedRules }) => ({
+      kind,
+      file,
+      repoRules: repo.repoRules,
+      recommendedRules,
+    }))
+    const notes = new Set(results.flatMap((result) => result.repo.notes))
     return { kinds, notes: [...notes] }
   }
 
-  static async readRepoRules(repo, root, file, notes) {
+  // { repoRules, notes }
+  static async readRepoRules(repo, root, file) {
     try {
       const config = await repo.calculateConfigForFile(join(root, file))
-      if (config === undefined) notes.add(`The repo's ESLint config ignores ${file}.`)
-      return config?.rules ?? {}
+      const notes = config === undefined ? [`The repo's ESLint config ignores ${file}.`] : []
+      return { repoRules: config?.rules ?? {}, notes }
     } catch (error) {
       const reason = EslintRuleSets.firstLine(error)
-      notes.add(`The repo's ESLint config did not load: ${reason}, so every rule reads absent.`)
-      return {}
+      const note = `The repo's ESLint config did not load: ${reason}, so every rule reads absent.`
+      return { repoRules: {}, notes: [note] }
     }
   }
 
