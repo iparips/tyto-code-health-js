@@ -41,7 +41,8 @@
   "dependencies": {
     "fallow": "3.57.0",
     "fallow-type-aware": "3.57.0",
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "eslint": "^9",

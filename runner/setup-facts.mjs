@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-const FALLOW_CONFIGS = ['.fallowrc.json', '.fallowrc.jsonc']
+export const FALLOW_CONFIGS = ['.fallowrc.json', '.fallowrc.jsonc']
 // Bun's node shim, which bun --bun puts on the PATH, reports a Bun version beside Node's.
 const NODE_PROBE = "[process.versions.node, process.versions.bun ?? ''].join(' ')"
 
