@@ -8,7 +8,7 @@ updated: 2026-12-17
 Starts the build in a fresh session. The block is the whole prompt.
 
 ```text
-Build the spec in docs/spec/2-active/2026-12-16-extracting-the-library, in the repo at /Users/ilya/Code/tyto-code-health-js. It moves obsidian-tyto's scripts/code-health-report here with its history, as the tyto-code-health package, and then moves obsidian-tyto (/Users/ilya/Code/obsidian-tyto) onto its 0.1.0 tag.
+Build the spec in docs/spec/3-archived/2026-12-16-extracting-the-library, in the repo at /Users/ilya/Code/tyto-code-health-js. It moves obsidian-tyto's scripts/code-health-report here with its history, as the tyto-code-health package, and then moves obsidian-tyto (/Users/ilya/Code/obsidian-tyto) onto its 0.1.0 tag.
 
 Read up front: index.md, 1-requirements/1-requirements.md, 1-requirements/2-acceptance-criteria.md, then 2-design/2-design.md, 2-design/7-tasks.md and 2-design/8-decisions.md. Read each other design file just before the task step that names it: 3-package-and-gate.md for steps 2 to 5, 6-unit-tests.md for step 3, 4-release.md for step 6, 5-tyto.md for step 8.
 

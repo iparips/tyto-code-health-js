@@ -7,7 +7,7 @@ updated: 2026-12-17
 
 ## Status
 
-Active.
+Shipped 2026-12-17 as 0.1.0, at 01800d1. Tyto's move onto the package, step 8 of the build order, is a spec of its own in obsidian-tyto: 2026-12-17b-installing-the-health-report.
 
 | Stage        | Reviewed   | Findings     |
 | ------------ | ---------- | ------------ |

@@ -88,4 +88,4 @@ The build resumes when the user says 0.1.0 is released. It then runs the "tagged
 
 ## 8. Move Tyto Onto 0.1.0
 
-In obsidian-tyto, one commit, per [5-tyto.md](5-tyto.md). Tyto's bun run verify passes, and bun run report's priorities.md and summary.txt match the baseline apart from dates, timings and the D6 line.
+Built from obsidian-tyto's own spec, 2026-12-17b-installing-the-health-report, which replaces [5-tyto.md](5-tyto.md). In obsidian-tyto, one commit. Tyto's bun run verify passes, and bun run report's priorities.md and summary.txt match the baseline apart from dates, timings and the D6 line.
