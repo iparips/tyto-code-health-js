@@ -34,14 +34,6 @@ Then  settings-assessment.md shows max-lines at 200 beside 120, marked looser
 
 If max-lines shows 120, the assessment read the sample rather than the config ESLint resolves for the repo's files.
 
-### A gate dropped from CI shows as absent
-
-```gherkin
-Given the Lint step is deleted from .github/workflows/build.yml
-When  the user runs tyto-code-health --assess-settings
-Then  settings-assessment.md shows the lint step as absent from CI
-```
-
 ### A difference the repo records shows its reason
 
 ```gherkin

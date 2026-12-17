@@ -17,7 +17,7 @@ An assessment shipped in this package versions with the samples, so the standard
 
 `tyto-code-health --assess-settings`, run from a repo's root, assesses the repo against the recommended gates and recommends what to change. It checks the gates are wired, and never runs them. It takes no other argument: with `--doctor` or `--base` it is an argument error.
 
-It is advisory, not a gate: it exits 0 whatever it finds, and is not meant for CI.
+It is advisory, not a gate: it exits 0 whatever it finds, and is not meant for CI. A report.config.mjs problem stops it with exit 1 before it writes anything, as it stops the report, since outDir is read from that file.
 
 The full assessment runs to hundreds of rows, so it goes to a markdown file, settings-assessment.md in the report's outDir. The command prints a count per dimension of what matches, is stricter, looser, absent or left out, and the file's path. It writes nothing else. It goes through each dimension below and, for each setting in it, reports:
 
@@ -30,13 +30,15 @@ The dimensions:
 
 - Dependencies: eslint, typescript-eslint, a Vitest coverage provider, fallow and fallow-type-aware in the repo's own package.json devDependencies, fallow at the version this package depends on. The repo's package.json is read, not what is installed, since installing this package installs fallow too.
 - Scripts: typecheck, test:coverage, lint, lint:fallow, build and verify exist in package.json, and verify runs each gate.
-- ESLint: every rule ESLint resolves from samples/eslint.config.mjs, about 180 per file, in source and test files, beside the repo's setting for it. Both sides are read from the config ESLint resolves, not by comparing config files. A number, or a rule turned off or down to warn, is judged stricter or looser. Any other setting, such as an import pattern, shows both values and reads matches or differs.
+- ESLint: every rule ESLint resolves from samples/eslint.config.mjs, about 85 per file, in source and test files, beside the repo's setting for it. Both sides are read from the config ESLint resolves, not by comparing config files. A number, or a rule turned off or down to warn, is judged stricter or looser. Any other setting, such as an import pattern, shows both values and reads matches or differs.
 - Coverage: test:coverage runs a script that calls CoverageGate.listGaps (tyto-code-health).
 - Config files: .fallowrc.json or .fallowrc.jsonc, and report.config.mjs, exist at the root.
 - Bun: pinned in package.json's packageManager.
 - CI: a GitHub Actions workflow runs each gate as its own step, installs Bun from the pin, and runs the code health report.
 
 A repo records what it leaves out on purpose in a new `gates` setting in report.config.mjs, with the reason. A key names a whole dimension, such as `ci`, or a single setting, such as `eslint/no-restricted-imports`. ReportConfig (runner) accepts and validates it like any other setting, so a run and `--doctor` read a config that holds it. The doctor's own checks stay as they are.
+
+samples/eslint.config.mjs reads src from the folder ESLint runs in, and loads without one, so the assessment can resolve it from the installed package. Loaded from node_modules today, it throws looking for a src folder beside itself.
 
 A section in docs/quality-gates.md and the README says how to run the assessment and read its output.
 

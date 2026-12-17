@@ -11,6 +11,8 @@ updated: 2026-12-17
 
 Option 2, every resolved rule. The user: a setting that is not a number shows the preset's or sample's value beside the repo's, with no stricter or looser judgement. With about 180 rows, the full assessment goes to a markdown file, and the command's output points to it.
 
+The counts below came from obsidian-open-or-create-file's config. samples/eslint.config.mjs resolves 83 rules for a source file and 84 for a test file under ESLint 9.39.5 and 10.17.0, read 2026-12-17; the decision stands at that size.
+
 ### Problem
 
 samples/eslint.config.mjs names about a dozen rules itself, and spreads in typescript-eslint's recommendedTypeChecked preset for the rest. ESLint resolves 174 to 187 rules for a file from it. Most settings are not a number, so stricter and looser do not apply:
