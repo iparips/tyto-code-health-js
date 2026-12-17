@@ -22,8 +22,8 @@ const LOOPS = [
   'DoWhileStatement',
 ].map((selector) => ({ selector, message: 'Prefer map or forEach.' }))
 
-// Preact and React pass DOM events through, so onChange on a text field fires on blur. Component
-// props named onChange are callbacks and stay legal.
+// Preact passes DOM events through, so onChange on a text field fires on blur. Component props
+// named onChange are callbacks and stay legal. A React repo deletes this: its onChange fires per keystroke.
 const ON_CHANGE = {
   selector: "JSXOpeningElement[name.name=/^[a-z]/] > JSXAttribute[name.name='onChange']",
   message: 'onChange fires on blur. Use onInput on a text field.',
