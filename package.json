@@ -26,7 +26,10 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write . --log-level warn",
     "check:bundle": "bun run build && git ls-files --error-unmatch dist/page.js > /dev/null && git diff --exit-code -- dist/page.js",
-    "verify": "bun run test && bun run lint && bun run format && bun run check:bundle"
+    "verify": "bun run test && bun run lint && bun run format && bun run check:bundle",
+    "version:major": "bun run version-bump.mjs major",
+    "version:minor": "bun run version-bump.mjs minor",
+    "version:patch": "bun run version-bump.mjs patch"
   },
   "engines": {
     "node": ">=22"
