@@ -47,7 +47,17 @@ describe('ReportConfig', () => {
 
     it('names an unknown key and lists the settings', () => {
       expect(ReportConfig.findProblems({ fooBar: 1 }, root)).toEqual([
-        'unknown setting fooBar; the settings are sourceRoot, sourceFiles, excludedFiles, testFiles, outDir, eslintConfig, eslintRuleWeights, steps',
+        'unknown setting fooBar; the settings are sourceRoot, sourceFiles, excludedFiles, testFiles, outDir, eslintConfig, eslintRuleWeights, steps, gates',
+      ])
+    })
+
+    it('returns no problems for gates set to a valid map', () => {
+      expect(ReportConfig.findProblems({ gates: { ci: 'built on GitLab' } }, root)).toEqual([])
+    })
+
+    it("returns GatesSetting's problem for gates holding an unknown key", () => {
+      expect(ReportConfig.findProblems({ gates: { builds: 'none' } }, root)).toEqual([
+        'unknown gates key builds; a key is a dimension, dependencies, scripts, eslint, coverage, config-files, bun or ci, or dimension/setting',
       ])
     })
 

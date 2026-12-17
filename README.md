@@ -73,8 +73,11 @@ A default-exported object. Every setting is optional; unknown ones are an error.
 | eslintConfig      | null, ESLint's own lookup     | the config both ESLint steps pass with --config                          |
 | eslintRuleWeights | {}                            | a weight per ESLint rule id; any other rule weighs 10                    |
 | steps             | every step on                 | false switches a step off                                                |
+| gates             | {}                            | what the repo leaves out of the gates on purpose, with the reason        |
 
 The step switches are coverage, fallow-health, fallow-hotspots, fallow-dupes, fallow-dead-code, fallow-architecture, fallow-security, fallow-viz and eslint. A step switched off shows as off, never fails the run, and the page says its category did not run. With coverage off, fallow health runs without it.
+
+gates maps a dimension, such as ci, or a dimension and a setting, such as eslint/no-restricted-imports, to the reason the repo leaves it out. `--assess-settings` then shows it as left out, with the reason, and recommends nothing for it. docs/quality-gates.md lists the keys.
 
 ## What It Writes
 

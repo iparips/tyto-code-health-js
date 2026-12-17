@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, statSync } from 'node:fs'
 import { isAbsolute, join, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { GatesSetting } from '../assessment/gates-setting.mjs'
 
 const CONFIG_FILE = 'report.config.mjs'
 
@@ -27,6 +28,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   eslintConfig: null,
   eslintRuleWeights: {},
   steps: Object.fromEntries(STEP_SWITCHES.map((name) => [name, true])),
+  gates: {},
 })
 
 const CHECKS = {
@@ -38,6 +40,7 @@ const CHECKS = {
   eslintConfig: (value, root) => ReportConfig.checkEslintConfig(value, root),
   eslintRuleWeights: (value) => ReportConfig.checkWeights(value),
   steps: (value) => ReportConfig.checkSteps(value),
+  gates: (value) => GatesSetting.findProblems(value),
 }
 
 // report.config.mjs, checked whole before the run deletes outDir, since a wrong outDir deletes the wrong folder.

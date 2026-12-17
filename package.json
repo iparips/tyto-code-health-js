@@ -15,6 +15,7 @@
   },
   "files": [
     "bin",
+    "assessment",
     "runner",
     "report-page",
     "dist",
