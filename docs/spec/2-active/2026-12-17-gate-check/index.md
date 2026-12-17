@@ -49,3 +49,4 @@ A command in tyto-code-health that assesses a TypeScript repo against the recomm
 
 - [3-build/1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [3-build/2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session, run at the build's handover
+- [3-build/3-handoff-to-review.md](3-build/3-handoff-to-review.md) - the builder's departures, findings cleared and end-to-end results
