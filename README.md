@@ -1,20 +1,28 @@
-# Code Health Report
+# tyto-code-health
 
 Runs coverage, fallow and ESLint over a repo, then joins their output into one page and a ranked list of files to fix. It runs from the repo root under Node or Bun, reads report.config.mjs, and writes one folder.
 
 ## Table of Contents
 
-1. [What A Repo Supplies](#what-a-repo-supplies)
-2. [Running It](#running-it)
-3. [Checking The Setup](#checking-the-setup)
-4. [report.config.mjs](#reportconfigmjs)
-5. [What It Writes](#what-it-writes)
-6. [Churn Windows](#churn-windows)
-7. [Reading The Page](#reading-the-page)
-8. [Working From priorities.md](#working-from-prioritiesmd)
-9. [Gating On Coverage](#gating-on-coverage)
-10. [Judging A Branch](#judging-a-branch)
+1. [Installing It](#installing-it)
+2. [What A Repo Supplies](#what-a-repo-supplies)
+3. [Running It](#running-it)
+4. [Checking The Setup](#checking-the-setup)
+5. [report.config.mjs](#reportconfigmjs)
+6. [What It Writes](#what-it-writes)
+7. [Churn Windows](#churn-windows)
+8. [Reading The Page](#reading-the-page)
+9. [Working From priorities.md](#working-from-prioritiesmd)
+10. [Gating On Coverage](#gating-on-coverage)
 11. [Building It](#building-it)
+
+## Installing It
+
+```bash
+bun add -d github:iparips/tyto-code-health-js#<tag>
+```
+
+Tags are bare versions, such as 0.1.0. The [releases page](https://github.com/iparips/tyto-code-health-js/releases) lists them, with notes on what each one changed.
 
 ## What A Repo Supplies
 
@@ -28,7 +36,7 @@ Runs coverage, fallow and ESLint over a repo, then joins their output into one p
 ## Running It
 
 ```bash
-code-health-report
+tyto-code-health
 ```
 
 - It checks report.config.mjs first, and exits 1 on any problem, printing each, before touching anything.
@@ -36,13 +44,13 @@ code-health-report
 - It deletes the output folder, then runs each step in turn and prints a summary table, also written to summary.txt.
 - It exits 0 when every step that is on ran, findings or not. It exits 1 when one failed or was skipped because its input failed, and prints the last 20 lines of each failed step's log.
 - A step that does not return within its timeout is stopped and counts as failed: 10 minutes for coverage, 2 for the rest.
-- `code-health-report --base <revision>` reports on a branch: the files changed since the merge base of HEAD and the revision, uncommitted and untracked files included. The tools still run over the whole repo; the page and priorities.md show only those files.
+- `tyto-code-health --base <revision>` reports on a branch: the files changed since the merge base of HEAD and the revision, uncommitted and untracked files included. The tools still run over the whole repo; the page and priorities.md show only those files.
 - A revision git finds no merge base for stops the run before anything is touched.
 
 ## Checking The Setup
 
 ```bash
-code-health-report --doctor
+tyto-code-health --doctor
 ```
 
 It writes nothing. It prints the config with each setting marked default or set, every tool's version and path, every step on or off with the tool it needs, and the environment: Node, the git work tree, the fallow config and the page bundle. Anything wrong carries its fix. It exits 1 when a check fails or the config has a problem.
@@ -106,7 +114,7 @@ It ranks files by what their findings cost, raised by a tenth for each commit in
 ## Gating On Coverage
 
 ```javascript
-import { CoverageGate } from 'code-health-report/coverage-gate'
+import { CoverageGate } from 'tyto-code-health/coverage-gate'
 
 const gaps = CoverageGate.listGaps(coverageFinal, root)
 ```
@@ -115,4 +123,6 @@ The coverage findings the page would list, read from a parsed Vitest coverage-fi
 
 ## Building It
 
-The page's script is bundled into dist/page.js by `bun run build` in this folder, and by prepack before npm pack. The report reads it from there and fails its page step if it is missing.
+dist/page.js is committed, since a git install runs no build. After a change under report-page/page, run `bun run build` and commit the bundle with the change. bun run verify fails while the two differ.
+
+[docs/releasing.md](docs/releasing.md) says how a release is cut.
