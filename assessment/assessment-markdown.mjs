@@ -1,3 +1,5 @@
+import { MarkdownTable } from './markdown-table.mjs'
+
 export const COMPARISONS = ['matches', 'stricter', 'looser', 'differs', 'absent', 'left out']
 
 const SETTING_COLUMNS = ['Setting', 'Repo', 'Recommended', 'Comparison', 'Recommendation']
@@ -19,7 +21,7 @@ export class AssessmentMarkdown {
     return (
       [
         '# Settings Assessment',
-        `Against tyto-code-health ${assessment.version}. Each setting beside the one docs/quality-gates.md recommends.`,
+        `Against tyto-code-health ${assessment.version}. The summary counts every setting; each dimension lists only the settings that differ from the one docs/quality-gates.md recommends.`,
         '## Summary',
         AssessmentMarkdown.renderSummary(assessment.dimensions),
         '## Recommendations',
@@ -56,7 +58,7 @@ export class AssessmentMarkdown {
       const counts = AssessmentMarkdown.countRows(dimension.rows)
       return [dimension.title, ...COMPARISONS.map((comparison) => String(counts[comparison]))]
     })
-    return AssessmentMarkdown.renderTable(SUMMARY_COLUMNS, rows)
+    return MarkdownTable.render(SUMMARY_COLUMNS, rows)
   }
 
   static renderRecommendations(dimensions) {
@@ -88,16 +90,23 @@ export class AssessmentMarkdown {
         AssessmentMarkdown.renderKind(dimension, kind, file),
       )
     if (dimension.rows.length === 0) return []
-    return [
-      AssessmentMarkdown.renderTable(SETTING_COLUMNS, AssessmentMarkdown.toCells(dimension.rows)),
-    ]
+    const differing = AssessmentMarkdown.listDiffering(dimension.rows)
+    if (differing.length === 0) return ['Every setting matches.']
+    return [MarkdownTable.render(SETTING_COLUMNS, AssessmentMarkdown.toCells(differing))]
   }
 
   static renderKind(dimension, kind, file) {
-    const rows = dimension.rows.filter((row) => row.kind === kind)
+    const rows = AssessmentMarkdown.listDiffering(dimension.rows.filter((row) => row.kind === kind))
     const cells = rows.map((row) => [row.setting, row.repo, row.recommended, row.comparison])
     const title = `${kind[0].toUpperCase()}${kind.slice(1)}`
-    return [`### ${title}: ${file}`, AssessmentMarkdown.renderTable(RULE_COLUMNS, cells)]
+    const body =
+      cells.length === 0 ? 'Every rule matches.' : MarkdownTable.render(RULE_COLUMNS, cells)
+    return [`### ${title}: ${file}`, body]
+  }
+
+  // A matching setting needs no attention, so only the summary counts it.
+  static listDiffering(rows) {
+    return rows.filter((row) => row.comparison !== 'matches')
   }
 
   static toCells(rows) {
@@ -108,17 +117,6 @@ export class AssessmentMarkdown {
       row.comparison,
       row.recommendation,
     ])
-  }
-
-  static renderTable(columns, rows) {
-    const line = (cells) =>
-      `| ${cells.map((cell) => AssessmentMarkdown.escapeCell(cell)).join(' | ')} |`
-    return [line(columns), line(columns.map(() => '---')), ...rows.map(line)].join('\n')
-  }
-
-  // The boundary regex holds (notes|views), and a workflow's run can span lines.
-  static escapeCell(cell) {
-    return String(cell).replaceAll('|', '\\|').replaceAll('\n', ' ')
   }
 
   static countRows(rows) {

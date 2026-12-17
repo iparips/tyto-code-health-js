@@ -66,10 +66,10 @@ describe('AssessmentMarkdown', () => {
 
     it('writes a cell holding a pipe escaped', () => {
       const markdown = AssessmentMarkdown.render(
-        assessmentOf(dimension('Scripts', [row('lint', 'matches', { repo: 'a | b' })])),
+        assessmentOf(dimension('Scripts', [row('lint', 'looser', { repo: 'a | b' })])),
       )
 
-      expect(sectionOf(markdown, 'Scripts')).toContain('| lint | a \\| b | y | matches |  |')
+      expect(sectionOf(markdown, 'Scripts')).toContain('| lint | a \\| b | y | looser |  |')
     })
 
     it("writes an h3 per kind, naming the repo's file, for an ESLint dimension with two kinds", () => {
@@ -95,8 +95,42 @@ describe('AssessmentMarkdown', () => {
       ])
     })
 
+    it('lists only the rows that differ in a dimension holding a matching and a looser row', () => {
+      const rows = [row('eslint', 'matches'), row('fallow', 'looser')]
+
+      const markdown = AssessmentMarkdown.render(assessmentOf(dimension('Dependencies', rows)))
+
+      expect(sectionOf(markdown, 'Dependencies')).toBe(
+        [
+          '| Setting | Repo | Recommended | Comparison | Recommendation |',
+          '| --- | --- | --- | --- | --- |',
+          '| fallow | x | y | looser |  |\n',
+        ].join('\n'),
+      )
+    })
+
+    it('reads Every setting matches in place of a table for a dimension whose rows all match', () => {
+      const markdown = AssessmentMarkdown.render(
+        assessmentOf(dimension('Bun', [row('package-manager', 'matches')])),
+      )
+
+      expect(markdown.endsWith('## Bun\n\nEvery setting matches.\n')).toBe(true)
+    })
+
+    it('reads Every rule matches under the h3 of an ESLint kind whose rules all match', () => {
+      const eslint = dimension('ESLint', [row('complexity', 'matches', { kind: 'test' })], {
+        kindFiles: [{ kind: 'test', file: 'src/tests/a.test.ts' }],
+      })
+
+      const markdown = AssessmentMarkdown.render(assessmentOf(eslint))
+
+      expect(sectionOf(markdown, 'ESLint')).toBe(
+        '### Test: src/tests/a.test.ts\n\nEvery rule matches.\n',
+      )
+    })
+
     it('writes notes on a dimension above its tables', () => {
-      const ci = dimension('CI', [row('lint-step', 'matches')], {
+      const ci = dimension('CI', [row('lint-step', 'absent')], {
         notes: ['broken.yml did not parse.'],
       })
 

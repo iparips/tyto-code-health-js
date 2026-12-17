@@ -70,7 +70,7 @@ It sets the repo's settings beside the quality gates docs/quality-gates.md recom
 
 - It writes settings-assessment.md into the output folder and deletes nothing. The next report run deletes the folder, the file with it.
 - It prints a count per dimension of the settings that match, are stricter, looser, different, absent or left out, then the file's path.
-- The file opens with the recommendations, in the order to adopt them, then lists every setting beside the recommended one.
+- The file opens with the counts and the recommendations, in the order to adopt them. Each dimension then lists only the settings that differ from the recommended one, each beside it.
 - It exits 0 whatever it finds: it is advice, not a gate. A config problem or another argument beside it still exits 1.
 
 ## report.config.mjs
