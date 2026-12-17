@@ -89,7 +89,7 @@ function writeReleaseNotes(since) {
   execFileSync(
     'claude',
     ['--print', prompt, '--allowedTools', 'Bash(git log:*)', 'Read', 'Write'],
-    { stdio: 'inherit' },
+    { stdio: ['ignore', 'inherit', 'inherit'] },
   )
   console.log(`✅ Notes written to ${notesPath}`)
   console.log(`📝 Review them, then commit: git add ${notesPath} && git commit`)
