@@ -15,7 +15,8 @@ Runs coverage, fallow and ESLint over a repo, then joins their output into one p
 9. [Working From priorities.md](#working-from-prioritiesmd)
 10. [Gating On Coverage](#gating-on-coverage)
 11. [The Recommended ESLint Config](#the-recommended-eslint-config)
-12. [Building It](#building-it)
+12. [The Recommended Quality Gates](#the-recommended-quality-gates)
+13. [Building It](#building-it)
 
 ## Installing It
 
@@ -125,6 +126,10 @@ The coverage findings the page would list, read from a parsed Vitest coverage-fi
 ## The Recommended ESLint Config
 
 samples/ holds the ESLint config, test-file list and report.config.mjs this package recommends for a TypeScript repo tested with Vitest. [docs/eslint-config.md](docs/eslint-config.md) explains each rule and how to adopt it.
+
+## The Recommended Quality Gates
+
+samples/ also holds the coverage gate, .fallowrc.jsonc and GitHub Actions workflow that fail a build on what the report finds, with the report running beside it. [docs/quality-gates.md](docs/quality-gates.md) gives the package.json scripts, what each gate fails on, and the CI layout.
 
 ## Building It
 

@@ -1,0 +1,100 @@
+# The gates on every push and pull request, one step per check, and the code health
+# report beside them, never blocking them.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    # The default three, plus ready_for_review: the report skips a draft, so a
+    # pull request marked ready needs a run of its own.
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      # Pinned in package.json's packageManager, so every run bundles with the same Bun.
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Separate steps rather than one `verify`, so a red run names which check
+      # failed in the job list rather than in the log. `format` is left out: it
+      # rewrites files, which a CI run must not do.
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test, with the coverage gate
+        run: bun run test:coverage
+
+      - name: Lint
+        run: bun run lint
+
+      # After the test step, whose coverage file the health check reads.
+      - name: Unused code, complexity, duplication and security
+        run: bun run lint:fallow
+
+      - name: Build
+        run: bun run build
+
+  # Findings do not fail this job: the report exits 0 whenever its steps ran.
+  # A tool that fails turns it red, but the rest of the report is still written.
+  report:
+    if: '!github.event.pull_request.draft'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # Full history: the churn windows and hotspots count commits back to the first.
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Code health report
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            bun run report --base origin/main
+          else
+            bun run report
+          fi
+
+      # priorities.md on the run's summary page, readable without a download.
+      - name: Show the priorities
+        if: always()
+        run: |
+          if [[ -f reports/priorities.md ]]; then
+            cat reports/priorities.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Download the zip and open index.html from disk; it needs no server.
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-health-report
+          path: reports/
+          retention-days: 30
+          if-no-files-found: warn
