@@ -12,6 +12,8 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { AssessmentMarkdown } from '../assessment/assessment-markdown.mjs'
+import { SettingsAssessor } from '../assessment/settings-assessor.mjs'
 import { ReportPageWriter } from '../report-page/report-page-writer.mjs'
 import { ScopeFiles } from '../report-page/scope-files.mjs'
 import { ChangeSet } from '../runner/change-set.mjs'
@@ -28,12 +30,13 @@ const PACKAGE_DIR = fileURLToPath(new URL('..', import.meta.url))
 const MINUTE = 60_000
 const WINDOWS = ['week', 'month', 'quarter', 'year', 'all']
 
-const { doctor: isDoctor, baseRevision } = readArguments()
+const { doctor: isDoctor, baseRevision, assessSettings: isAssessSettings } = readArguments()
 const { raw, problems } = await readConfig()
 const tools = ToolPaths.resolve(ROOT, import.meta.url)
 if (isDoctor) diagnose(raw, problems)
 // A wrong config could point outDir at source, so every problem stops the run before anything is deleted.
 if (problems.length > 0) exitWithConfigProblems(problems)
+if (isAssessSettings) await assessSettings(raw)
 if (raw === null)
   process.stdout.write('No report.config.mjs, so every setting takes its default.\n')
 const settings = ReportConfig.applyDefaults(raw ?? {})
@@ -109,6 +112,21 @@ function diagnose(raw, problems) {
   const checks = examineSetup(settings)
   process.stdout.write(ReportDoctor.renderDiagnosis({ checks, raw, settings, problems }))
   process.exit(ReportDoctor.hasFailures(checks) || problems.length > 0 ? 1 : 0)
+}
+
+// Advisory: writes settings-assessment.md alone, deletes nothing, and exits 0 whatever it finds.
+async function assessSettings(raw) {
+  const settings = ReportConfig.applyDefaults(raw ?? {})
+  const assessment = await SettingsAssessor.assess({
+    root: ROOT,
+    packageDir: PACKAGE_DIR,
+    settings,
+  })
+  const file = `${settings.outDir}/settings-assessment.md`
+  mkdirSync(settings.outDir, { recursive: true })
+  writeFileSync(file, AssessmentMarkdown.render(assessment))
+  process.stdout.write(`${AssessmentMarkdown.renderCounts(assessment, file)}\n`)
+  process.exit(0)
 }
 
 // A failed check costs the steps that need it, not the run.

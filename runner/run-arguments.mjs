@@ -1,10 +1,16 @@
-const ARGUMENTS = 'the arguments are --doctor and --base <revision>'
+const ARGUMENTS = 'the arguments are --doctor, --base <revision> and --assess-settings'
 
 // The bin's arguments, each problem a line to print before the config loads.
 export class RunArguments {
-  // { doctor: boolean, baseRevision: string | null, problems: string[] }
+  // { doctor: boolean, baseRevision: string | null, assessSettings: boolean, problems: string[] }
   static parse(argv) {
-    return RunArguments.readFrom(argv, 0, { doctor: false, baseRevision: null, problems: [] })
+    const parsed = RunArguments.readFrom(argv, 0, {
+      doctor: false,
+      baseRevision: null,
+      assessSettings: false,
+      problems: [],
+    })
+    return RunArguments.checkAssessAlone(parsed)
   }
 
   static readFrom(argv, index, parsed) {
@@ -17,12 +23,19 @@ export class RunArguments {
   static readOne(argv, index, parsed) {
     const arg = argv[index]
     if (arg === '--doctor') return [{ ...parsed, doctor: true }, 1]
+    if (arg === '--assess-settings') return [{ ...parsed, assessSettings: true }, 1]
     if (arg.startsWith('--base=')) return [RunArguments.takeBase(parsed, arg.slice(7)), 1]
     if (arg !== '--base')
       return [RunArguments.addProblem(parsed, `unknown argument ${arg}; ${ARGUMENTS}`), 1]
     const value = argv[index + 1] ?? ''
     const isRevision = RunArguments.isRevision(value)
     return [RunArguments.takeBase(parsed, isRevision ? value : ''), isRevision ? 2 : 1]
+  }
+
+  static checkAssessAlone(parsed) {
+    const hasOther = parsed.doctor || parsed.baseRevision !== null
+    if (!(parsed.assessSettings && hasOther)) return parsed
+    return RunArguments.addProblem(parsed, '--assess-settings takes no other argument')
   }
 
   static takeBase(parsed, revision) {

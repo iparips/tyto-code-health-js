@@ -8,15 +8,16 @@ Runs coverage, fallow and ESLint over a repo, then joins their output into one p
 2. [What A Repo Supplies](#what-a-repo-supplies)
 3. [Running It](#running-it)
 4. [Checking The Setup](#checking-the-setup)
-5. [report.config.mjs](#reportconfigmjs)
-6. [What It Writes](#what-it-writes)
-7. [Churn Windows](#churn-windows)
-8. [Reading The Page](#reading-the-page)
-9. [Working From priorities.md](#working-from-prioritiesmd)
-10. [Gating On Coverage](#gating-on-coverage)
-11. [The Recommended ESLint Config](#the-recommended-eslint-config)
-12. [The Recommended Quality Gates](#the-recommended-quality-gates)
-13. [Building It](#building-it)
+5. [Assessing The Settings](#assessing-the-settings)
+6. [report.config.mjs](#reportconfigmjs)
+7. [What It Writes](#what-it-writes)
+8. [Churn Windows](#churn-windows)
+9. [Reading The Page](#reading-the-page)
+10. [Working From priorities.md](#working-from-prioritiesmd)
+11. [Gating On Coverage](#gating-on-coverage)
+12. [The Recommended ESLint Config](#the-recommended-eslint-config)
+13. [The Recommended Quality Gates](#the-recommended-quality-gates)
+14. [Building It](#building-it)
 
 ## Installing It
 
@@ -58,6 +59,19 @@ tyto-code-health --doctor
 It writes nothing. It prints the config with each setting marked default or set, every tool's version and path, every step on or off with the tool it needs, and the environment: Node, the git work tree, the fallow config and the page bundle. Anything wrong carries its fix. It exits 1 when a check fails or the config has a problem.
 
 It cannot see Vitest's reporters. If coverage fails with "wrote no coverage-final.json", add json to the Vitest config's coverage reporters.
+
+## Assessing The Settings
+
+```bash
+tyto-code-health --assess-settings
+```
+
+It sets the repo's settings beside the quality gates docs/quality-gates.md recommends, dimension by dimension: dependencies, scripts, ESLint rules, the coverage gate, config files, the Bun pin and the GitHub Actions workflow. It reads them and runs nothing.
+
+- It writes settings-assessment.md into the output folder and deletes nothing. The next report run deletes the folder, the file with it.
+- It prints a count per dimension of the settings that match, are stricter, looser, different, absent or left out, then the file's path.
+- The file opens with the recommendations, in the order to adopt them, then lists every setting beside the recommended one.
+- It exits 0 whatever it finds: it is advice, not a gate. A config problem or another argument beside it still exits 1.
 
 ## report.config.mjs
 
