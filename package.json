@@ -10,13 +10,16 @@
     "tyto-code-health": "bin/tyto-code-health.mjs"
   },
   "exports": {
-    "./coverage-gate": "./report-page/coverage-gate.mjs"
+    "./coverage-gate": "./report-page/coverage-gate.mjs",
+    "./eslint": "./eslint/function-length-outside-describe.mjs"
   },
   "files": [
     "bin",
     "runner",
     "report-page",
     "dist",
+    "eslint",
+    "samples",
     "README.md",
     "!**/tests"
   ],

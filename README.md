@@ -14,7 +14,8 @@ Runs coverage, fallow and ESLint over a repo, then joins their output into one p
 8. [Reading The Page](#reading-the-page)
 9. [Working From priorities.md](#working-from-prioritiesmd)
 10. [Gating On Coverage](#gating-on-coverage)
-11. [Building It](#building-it)
+11. [The Recommended ESLint Config](#the-recommended-eslint-config)
+12. [Building It](#building-it)
 
 ## Installing It
 
@@ -120,6 +121,10 @@ const gaps = CoverageGate.listGaps(coverageFinal, root)
 ```
 
 The coverage findings the page would list, read from a parsed Vitest coverage-final.json, for a repo that fails its build on them. Each gap is { path, line, group, title, message }, its path relative to root and its title the function's name, or null. The rule is the page's: a function no test runs, and a file under 80 percent of lines.
+
+## The Recommended ESLint Config
+
+samples/ holds the ESLint config, test-file list and report.config.mjs this package recommends for a TypeScript repo tested with Vitest. [docs/eslint-config.md](docs/eslint-config.md) explains each rule and how to adopt it.
 
 ## Building It
 
