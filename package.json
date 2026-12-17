@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "bun@1.3.13",
   "bin": {
-    "code-health-report": "bin/code-health-report.mjs"
+    "tyto-code-health": "bin/tyto-code-health.mjs"
   },
   "exports": {
     "./coverage-gate": "./report-page/coverage-gate.mjs"

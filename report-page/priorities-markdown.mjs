@@ -19,7 +19,7 @@ export class PrioritiesMarkdown {
     return [
       '# Code Health Priorities',
       '',
-      `Generated ${data.generatedOn} by code-health-report.`,
+      `Generated ${data.generatedOn} by tyto-code-health.`,
       '',
       ...PrioritiesMarkdown.describeChangeSet(data),
       ...PrioritiesMarkdown.describeMissing(data),

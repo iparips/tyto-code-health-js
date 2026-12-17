@@ -86,6 +86,18 @@ describe('ReportDoctor', () => {
       )
     })
 
+    it('fails the fallow check, offering to reinstall tyto-code-health, when it is missing with a fallow step on', () => {
+      expect(findCheck(examine({ tools: { fallow: null } }), 'fallow')).toEqual(
+        check(
+          'Tools',
+          'fallow',
+          'fail',
+          'not installed with tyto-code-health',
+          'reinstall tyto-code-health in report.config.mjs',
+        ),
+      )
+    })
+
     describe('no coverage provider in tools', () => {
       it('fails when coverage is on', () => {
         expect(
@@ -200,7 +212,7 @@ describe('ReportDoctor', () => {
       expect(ReportDoctor.renderSetupLines(checks)).toEqual([
         'Setup:',
         '  eslint: not installed in the repo. Fix: add eslint to devDependencies, or switch eslint off in report.config.mjs.',
-        '  fallow-type-aware: not installed, so fallow runs without type-aware analysis. Fix: reinstall code-health-report.',
+        '  fallow-type-aware: not installed, so fallow runs without type-aware analysis. Fix: reinstall tyto-code-health.',
       ])
     })
 

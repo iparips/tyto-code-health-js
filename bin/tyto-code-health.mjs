@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// code-health-report: every code health tool in turn, into outDir. It fails only when a
+// tyto-code-health: every code health tool in turn, into outDir. It fails only when a
 // tool could not run, never on findings. The package's README.md has more.
 import { spawn, spawnSync } from 'node:child_process'
 import {

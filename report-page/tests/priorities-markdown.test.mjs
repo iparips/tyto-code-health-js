@@ -25,8 +25,8 @@ const render = (files, inputs = allRan) =>
 
 describe('PrioritiesMarkdown', () => {
   describe('render', () => {
-    it('renders the generated line naming code-health-report', () => {
-      expect(render([])).toContain('Generated 2026-12-14 by code-health-report.')
+    it('renders the generated line naming tyto-code-health', () => {
+      expect(render([])).toContain('Generated 2026-12-14 by tyto-code-health.')
     })
 
     describe('describeChangeSet', () => {

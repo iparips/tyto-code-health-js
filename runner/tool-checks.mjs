@@ -3,7 +3,7 @@ import { STEP_SWITCHES } from './report-config.mjs'
 // Every other switch runs fallow.
 const SWITCH_TOOLS = { coverage: 'vitest', eslint: 'eslint' }
 const TOOLS = [
-  { key: 'fallow', home: 'with code-health-report', fix: 'reinstall code-health-report' },
+  { key: 'fallow', home: 'with tyto-code-health', fix: 'reinstall tyto-code-health' },
   {
     key: 'eslint',
     home: 'in the repo',
@@ -47,7 +47,7 @@ export class ToolChecks {
     if (tools.fallowTypeAware !== null)
       return ToolChecks.ok(subject, 'fallowTypeAware', tools, facts)
     const detail = 'not installed, so fallow runs without type-aware analysis'
-    return ToolChecks.judge(subject, 'warn', detail, 'reinstall code-health-report')
+    return ToolChecks.judge(subject, 'warn', detail, 'reinstall tyto-code-health')
   }
 
   static checkCoverageProvider(steps, tools, facts, root) {
