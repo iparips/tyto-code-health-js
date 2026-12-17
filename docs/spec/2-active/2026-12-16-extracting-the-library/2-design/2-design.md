@@ -23,21 +23,21 @@ The package's code moves unchanged, apart from the bin's file name and the three
 
 ## What The Design Rests On
 
-Each checked 2026-12-17, against obsidian-tyto at 354d9d1.
+Each checked 2026-12-17, against obsidian-tyto at eda4293, whose 36ea5c5 took the judge out of the package.
 
-- History: 16 commits before 0966e10 touch scripts/report-page and scripts/report.mjs; 0966e10 is the 17th. A git filter-repo dry run in a scratch clone gives 38 commits: those 16, the 21 from 0966e10 on, and one Tyto merge that touched both sides. Its final tree matches Tyto's scripts/code-health-report byte for byte.
+- History: 16 commits before 0966e10 touch scripts/report-page and scripts/report.mjs; 0966e10 is the 17th. A git filter-repo dry run in a scratch clone gives 39 commits: those 16, the 22 from 0966e10 on, and one Tyto merge that touched both sides. Its final tree matches Tyto's scripts/code-health-report byte for byte.
 - ESLint: eslint --print-config on a package file shows eslint-plugin-obsidianmd's recommended set alone, but as the plugin applies it to tooling. Its TOOLING_FILES list holds `**/scripts/**` (dist/lib/index.js lines 323-330), which leaves out the rules for code running in Obsidian and adds Node's globals.
-- At a repo root, outside any scripts folder, the same set reports 73 warnings on this code: obsidianmd/no-nodejs-modules 36, no-undef 27, obsidianmd/prefer-window-timers 5, obsidianmd/prefer-active-doc 5. [3-package-and-gate.md](3-package-and-gate.md) says how the config restores Tyto's view; a scratch copy matched Tyto's effective rules and globals on all 102 .mjs files.
+- At a repo root, outside any scripts folder, the same set reports 57 warnings on this code: obsidianmd/no-nodejs-modules 27, no-undef 22, obsidianmd/prefer-window-timers 3, obsidianmd/prefer-active-doc 5. [3-package-and-gate.md](3-package-and-gate.md) says how the config restores Tyto's view; the built config matches Tyto's effective rules and globals on a runner file, a page file and a test file.
 - Tool paths: runner/tool-paths.mjs lines 14-17 resolve fallow from the package's own install, and ESLint and Vitest from the repo root.
 - Bun 1.3.13, a real install of a private package from a git tag: it installed, and its prepare and postinstall scripts were blocked ("Blocked 2 postinstalls"). No build script ran. The files field was ignored: tests/ came along.
-- Tests: under Vitest's default node environment, 13 tests in details-pane and status-line fail with "document is not defined". Under happy-dom, as Tyto runs them, all 384 tests in 40 files pass.
+- Tests: under Vitest's default node environment, 8 tests in details-pane and status-line fail with "document is not defined". Under happy-dom, as Tyto runs them, all 281 tests in 30 files pass.
 - Bundle: two builds of report-page/page/main.mjs with the same Bun are identical. The build does not depend on its folder: a build elsewhere matched byte for byte, with no absolute paths.
 - This repo's staged .gitignore ignores dist (line 93), which would leave dist/page.js out of every tag.
 
 ## Behaviour Change
 
 | Concern                                | Today                                                   | New                                                                  |
-|----------------------------------------|---------------------------------------------------------|----------------------------------------------------------------------|
+| -------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------- |
 | Where the code lives                   | obsidian-tyto scripts/code-health-report, a workspace   | this repo's root                                                     |
 | Package and bin                        | code-health-report, bin/code-health-report.mjs          | tyto-code-health, bin/tyto-code-health.mjs                           |
 | Tyto's dependency                      | "code-health-report": "workspace:*"                     | "tyto-code-health": "github:iparips/tyto-code-health-js#0.1.0"       |
@@ -45,7 +45,7 @@ Each checked 2026-12-17, against obsidian-tyto at 354d9d1.
 | CoverageGate (tyto-code-health) import | code-health-report/coverage-gate                        | tyto-code-health/coverage-gate                                       |
 | Checks on this code                    | Tyto's bun run verify: Vitest, ESLint, prettier         | this repo's bun run verify: the same three plus the bundle check; CI |
 | Release                                | none                                                    | version:minor, bare tag, notes session, gh release create            |
-| History                                | in Tyto                                                 | 38 filtered Tyto commits, then this repo's own                       |
+| History                                | in Tyto                                                 | 39 filtered Tyto commits, then this repo's own                       |
 | Name in its output                     | "by code-health-report", "reinstall code-health-report" | "by tyto-code-health", "reinstall tyto-code-health" (D6)             |
 | Tyto's report output                   | priorities.md, summary.txt, index.html                  | the same, apart from dates, timings and the D6 line                  |
 
@@ -105,7 +105,7 @@ Green: calls the change adds.
 ## Out Of Scope
 
 - Tyto's own version-bump.mjs and its first-release wording: only this repo's copy changes.
-- The code-health-report artefact name in Tyto's .github/workflows/build.yml line 167, and the line naming it in Tyto's report doc: it names a CI download, not the package.
+- The code-health-report artefact name in Tyto's .github/workflows/build.yml line 153, and the line naming it in Tyto's report doc: it names a CI download, not the package.
 - A .gitattributes export-ignore to keep tests out of a consumer's install.
 - Running the report on this repo's own code.
 

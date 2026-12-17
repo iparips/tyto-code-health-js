@@ -12,7 +12,7 @@ A release is a bare tag on main, its notes file, and a GitHub release whose body
 Copied from obsidian-tyto's version-bump.mjs, then changed at these sites only. Every other line stays byte for byte, the bump arithmetic, lastReleasedTag, previousTag and the closing echo lines included.
 
 | Site (Tyto's lines) | Change                                                                                |
-|---------------------|---------------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------------- |
 | 33-42               | deleted: the manifest.json and versions.json steps                                    |
 | 74                  | with no tag, range is HEAD, not the words the first commit, which git log cannot read |
 | 76-90               | the prompt below                                                                      |
@@ -34,7 +34,11 @@ const prompt = [
   `- One bullet per change a user can see, written for someone who runs the report in their own repo and has not read its code. Say what is different for them: a command, a report.config.mjs setting, the page, priorities.md or an exit code. Where a fix matters, say what went wrong before.`,
   `- Put first what a user must act on when upgrading: a setting renamed or removed, a run that now fails, a ranking that moves.`,
   `- Leave out what a user cannot see: version bumps, spec and doc folders, test-only changes, internal refactors. Collapse a run of commits on one theme into a single bullet.`,
-  ...(since ? [] : [`- This is the first release. Under "## Added" alone, say in a few bullets what the report gives a repo that installs it, taking README.md as the source rather than listing commits.`]),
+  ...(since
+    ? []
+    : [
+        `- This is the first release. Under "## Added" alone, say in a few bullets what the report gives a repo that installs it, taking README.md as the source rather than listing commits.`,
+      ]),
   `- Australian English. No trailing full stop on a bullet that is a fragment, and no emoji.`,
 ].join('\n')
 ```

@@ -9,7 +9,7 @@ The package's suite moves with it and runs as it ran in Tyto. Only the methods D
 
 ## The Moved Suite
 
-The 40 files matching `**/tests/*.test.mjs`, 384 tests, run under vitest.config.mjs with happy-dom. Before deleting the package from Tyto, the build runs `bunx vitest run scripts/code-health-report` there and records the count; this repo's bun run test must match it. A lower count means the include missed a file, and failures under "document is not defined" mean the environment is wrong.
+The 30 files matching `**/tests/*.test.mjs`, 281 tests, run under vitest.config.mjs with happy-dom. Before deleting the package from Tyto, the build runs `bunx vitest run scripts/code-health-report` there and records the count; this repo's bun run test must match it. A lower count means the include missed a file, and failures under "document is not defined" mean the environment is wrong.
 
 Paths below are this repo's.
 
@@ -43,7 +43,7 @@ fallow not installed and a fallow step on
   gives the fix "reinstall tyto-code-health in report.config.mjs"
 ```
 
-A new case: no test covers fallow missing today. It sits in describe('examine'), beside the eslint-missing case at line 173, built with the file's examine helper.
+A new case: no test covers fallow missing today. It sits in describe('examine'), beside the eslint-missing case at line 77, built with the file's examine helper.
 
 ## ToolChecks.checkTypeAware (tyto-code-health)
 

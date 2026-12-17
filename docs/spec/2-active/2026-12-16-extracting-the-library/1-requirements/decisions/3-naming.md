@@ -22,9 +22,11 @@ Scenario: the plugin's package.json gains a report script, and a reader meets th
 The plugin's script reads "report": "tyto-code-health".
 
 Pros
+
 - One name across the registry, the folder and the command.
 
 Cons
+
 - Every doc's command changes once.
 
 ### Option 2: tyto-code-health-js For Both
@@ -32,9 +34,11 @@ Cons
 The plugin's script reads "report": "tyto-code-health-js".
 
 Pros
+
 - Says it is for JS and TS repos.
 
 Cons
+
 - Every npm package already implies JS, so the suffix adds little.
 - The folder and repo need renaming.
 
@@ -43,9 +47,11 @@ Cons
 The package is tyto-code-health, and the plugin's script reads "report": "code-health-report".
 
 Pros
+
 - The README's commands stay as they are.
 
 Cons
+
 - Two names to remember.
 - A generic bin name can collide with another package's in node_modules/.bin.
 

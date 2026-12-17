@@ -1,0 +1,7 @@
+# Built by bun run build. Reformatting it fails the bundle check.
+dist/
+
+# A licence is a legal text, not prose to reflow. Prettier stripped the AGPL's
+# indentation and its double spaces after full stops, which is a change to a
+# document whose own terms forbid changing it.
+LICENSE.md

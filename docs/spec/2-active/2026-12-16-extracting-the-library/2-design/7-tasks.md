@@ -27,7 +27,7 @@ Tyto's filtered history goes underneath, and this repo's own commits are replaye
 Before starting:
 
 - Tyto's main is clean and matches origin/main. Record its HEAD as T.
-- Count Tyto's commits on the package since 354d9d1. Each one adds to the 38 expected below.
+- Count Tyto's commits on the package since eda4293. Each one adds to the 39 expected below.
 - In this repo: `git branch pre-join main`, a way back until the checks pass.
 
 Then, with the scratch folder outside both repos:
@@ -51,7 +51,7 @@ git branch -D tyto-history
 
 Checks before deleting pre-join:
 
-- git log --oneline counts 38 Tyto commits, plus T's extras, plus this repo's own.
+- git log --oneline counts 39 Tyto commits, plus T's extras, plus this repo's own.
 - The oldest commit is "Add the code health report script and code city"; the first of this repo's own sits directly on the last Tyto commit.
 - `git diff pre-join HEAD -- docs` is empty.
 - The tree outside docs/ matches `git -C /Users/ilya/Code/obsidian-tyto archive T scripts/code-health-report`, compared with diff -r.

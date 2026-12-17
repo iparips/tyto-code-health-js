@@ -22,9 +22,11 @@ Scenario: the build finishes and the user wants the plugin's first report.
 The acceptance criteria run the report in the plugin's checkout and leave it uncommitted. Adopting it is a spec in the plugin's repo. The user has a report, and nothing in the plugin changed.
 
 Pros
+
 - The plugin's settings are decided in its own repo.
 
 Cons
+
 - A second, small spec in the plugin's repo.
 
 ### Option 2: Adopt It Here
@@ -32,9 +34,11 @@ Cons
 The build also commits the plugin's dependency, report script and report.config.mjs. The user has the report wired into the plugin.
 
 Pros
+
 - One spec delivers the whole goal.
 
 Cons
+
 - One build changes three checkouts.
 - The plugin's settings are decided from outside its repo.
 
@@ -59,9 +63,11 @@ Scenario: a later change in this repo adds code the recommended set flags, such 
 This repo runs the tests, ESLint with the same recommended set, and Prettier, plus a check that the committed bundle matches its source. The flagged code fails the gate, as it would in Tyto.
 
 Pros
+
 - The code is held to what it is held to today.
 
 Cons
+
 - An Obsidian plugin's lint rules on a library that is not one.
 
 ### Option 2: Tests Only
@@ -69,9 +75,11 @@ Cons
 This repo runs the unit tests and the bundle check. The flagged code passes.
 
 Pros
+
 - Less tooling to set up.
 
 Cons
+
 - Lint findings are caught by review alone.
 
 ### Recommendation

@@ -20,7 +20,7 @@ Paths are this repo's, after the history join puts the package at its root.
 ## package.json
 
 | Field           | Today                                          | New                                                |
-|-----------------|------------------------------------------------|----------------------------------------------------|
+| --------------- | ---------------------------------------------- | -------------------------------------------------- |
 | name            | code-health-report                             | tyto-code-health                                   |
 | version         | 0.0.0                                          | unchanged until version:minor cuts 0.1.0           |
 | private         | true                                           | unchanged: a git install ignores it                |
@@ -77,7 +77,10 @@ const isForObsidianRuntime = (block) => block.ignores?.includes('**/scripts/**')
 export default [
   { ignores: ['node_modules/', 'dist/'] },
   ...obsidianmd.configs.recommended.filter((block) => !isForObsidianRuntime(block)),
-  { files: ['**/*.{js,mjs}'], languageOptions: { globals: { ...globals.node, NodeJS: 'readonly' } } },
+  {
+    files: ['**/*.{js,mjs}'],
+    languageOptions: { globals: { ...globals.node, NodeJS: 'readonly' } },
+  },
 ]
 ```
 
@@ -105,11 +108,10 @@ Separate steps, as in Tyto's build.yml, so a red run names the check. format is 
 
 ## README.md
 
-The package README becomes the repo's. The changes are the name, the install, one line naming Tyto's workflow, and the build:
+The package README becomes the repo's. The changes are the name, the install, a dead contents entry, and the build:
 
-- h1 "tyto-code-health". A new first section, Installing It: `bun add -d github:iparips/tyto-code-health-js#<tag>`, with tags as bare versions and the releases page for the list. The Table of Contents gains it as entry 1, and the rest renumber.
-- Line 134 names Tyto's Build issue workflow. Its opening becomes "Where an agent runs the report, as in a CI workflow that hands an issue to an agent," and the rest of the line stays.
-- `code-health-report` becomes `tyto-code-health` in the commands at lines 32, 40 and 46, and in the import at line 116.
+- h1 "tyto-code-health". A new first section, Installing It: `bun add -d github:iparips/tyto-code-health-js#<tag>`, with tags as bare versions and the releases page for the list. The Table of Contents gains it as entry 1, and the rest renumber. Its Judging A Branch entry goes: Tyto's 36ea5c5 deleted that section and left the link.
+- `code-health-report` becomes `tyto-code-health` in the commands at lines 31, 39 and 45, and in the import at line 109.
 - Building It, replaced: "dist/page.js is committed, since a git install runs no build. After a change under report-page/page, run `bun run build` and commit the bundle with the change. bun run verify fails while the two differ." Then one line linking docs/releasing.md.
 
 ## AGENTS.md
