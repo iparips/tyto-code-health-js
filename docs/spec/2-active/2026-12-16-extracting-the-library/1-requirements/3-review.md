@@ -1,6 +1,6 @@
 ---
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Requirements Review: Extracting The Code Health Report
@@ -29,7 +29,7 @@ Fixed: the line now drops those two and keeps the include.
 
 ### Req-4: git subtree split loses the history D2 promises [fixed]
 
-The package became a folder at 0966e10. 17 earlier commits sit under scripts/report-page and scripts/report.mjs, priority-ranking.mjs's creation among them.
+The package became a folder at 0966e10. 16 earlier commits sit under scripts/report-page and scripts/report.mjs, priority-ranking.mjs's creation among them.
 
 Fixed: D2 and the requirements now move the whole history with git filter-repo and path renames, which is what "relocate the history" asks.
 

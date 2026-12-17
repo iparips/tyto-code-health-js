@@ -1,6 +1,6 @@
 ---
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Acceptance Criteria: Extracting The Code Health Report
@@ -16,7 +16,7 @@ updated: 2026-12-16
 ```gherkin
 Given Tyto depends on the released package
 When  the user runs bun run report in obsidian-tyto
-Then  priorities.md and summary.txt match the copies kept before the move, apart from dates and timings
+Then  priorities.md and summary.txt match the copies kept before the move, apart from dates, timings and priorities.md naming tyto-code-health on its generated line (D6)
 And   reports/index.html opens from disk and shows the same tree
 ```
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Decisions On Scope And Gate: Extracting The Code Health Report
@@ -46,7 +46,7 @@ Option 1.
 
 ### Decision
 
-Option 1: every check Tyto runs on the library's code today runs in this repo. The user: whatever runs in Tyto today should still run once the library is used. That is the unit tests under Vitest, ESLint with the config Tyto applies to this folder, which is eslint-plugin-obsidianmd's recommended set alone, and prettier --write. Tyto's code-shape rules, function length among them, cover src only and never reached this code. Tyto's own checks on its own code are unchanged, which the acceptance criteria check.
+Option 1: every check Tyto runs on the library's code today runs in this repo. The user: whatever runs in Tyto today should still run once the library is used. That is the unit tests under Vitest, ESLint with the config Tyto applies to this folder, which is eslint-plugin-obsidianmd's recommended set alone, as the plugin applies it to a scripts/ folder, and prettier --write. Tyto's code-shape rules, function length among them, cover src only and never reached this code. Tyto's own checks on its own code are unchanged, which the acceptance criteria check.
 
 ### Problem
 

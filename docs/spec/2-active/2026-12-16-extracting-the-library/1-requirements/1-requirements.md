@@ -1,6 +1,6 @@
 ---
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Extracting The Code Health Report Into Its Own Repo
@@ -19,7 +19,7 @@ Decisions are in [decisions/1-index.md](decisions/1-index.md), and the checks a 
 
 - Move scripts/code-health-report into this repo with its whole git history, the commits before 0966e10 moved it into a workspace package included, through git filter-repo with path renames (D2). A git subtree split would stop at 0966e10.
 - The repo is tyto-code-health-js; the package and its bin are tyto-code-health (D3). Keep private, so nothing publishes it to npm by accident, and leave its version at 0.0.0 until the first release.
-- Give it its own gate, running every check Tyto's bun run verify runs on this code today (D5): the unit tests under Vitest, ESLint with the config Tyto applies to this folder, and prettier --write. That ESLint config is eslint-plugin-obsidianmd's recommended set alone: Tyto's code-shape rules cover src only. Add the check that the committed bundle matches its source.
+- Give it its own gate, running every check Tyto's bun run verify runs on this code today (D5): the unit tests under Vitest, ESLint with the config Tyto applies to this folder, and prettier --write. That ESLint config is eslint-plugin-obsidianmd's recommended set alone, as the plugin applies it to a scripts/ folder. The plugin treats that folder as Node tooling and leaves out the rules for code running in Obsidian. Tyto's code-shape rules cover src only. Add the check that the committed bundle matches its source.
 - A CI workflow that runs the gate on every push.
 - Rewrite the README's install and run lines for the new name, and take out anything only Tyto needs.
 - AGENTS.md: the repo's rules, its Skill Inputs, and a Review Tooling section naming the gate.

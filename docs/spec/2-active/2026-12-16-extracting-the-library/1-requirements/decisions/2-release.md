@@ -1,6 +1,6 @@
 ---
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Decisions On The Release: Extracting The Code Health Report
@@ -48,7 +48,7 @@ Option 1. The name was chosen with the registry in mind.
 
 ### Decision
 
-Option 1. The user: relocate the history to the new repo. That includes the 17 commits from before 0966e10 moved the code into scripts/code-health-report, so git filter-repo with path renames, not git subtree split, which stops at the move.
+Option 1. The user: relocate the history to the new repo. That includes the 16 commits from before 0966e10 moved the code into scripts/code-health-report, so git filter-repo with path renames, not git subtree split, which stops at the move.
 
 ### Problem
 
