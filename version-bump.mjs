@@ -83,13 +83,15 @@ function writeReleaseNotes(since) {
     `- Australian English. No trailing full stop on a bullet that is a fragment, and no emoji.`,
   ].join('\n')
 
-  // An interactive session rather than --print, so the notes can be read and
-  // argued with before they are committed. The prompt is the session's first
-  // instruction, passed as an argument: piping it to stdin would open a session
-  // that never receives it.
-  console.log(`📝 Opening a Claude session to write the notes for ${range} ...`)
-  execFileSync('claude', [prompt], { stdio: 'inherit' })
-  console.log(`✅ Session closed. Notes should be at ${notesPath}`)
+  // --print, so the bump runs to the end unattended, from a terminal or an agent.
+  // The notes are read before they are committed, per docs/releasing.md.
+  console.log(`📝 Writing the notes for ${range} with Claude ...`)
+  execFileSync(
+    'claude',
+    ['--print', prompt, '--allowedTools', 'Bash(git log:*)', 'Read', 'Write'],
+    { stdio: 'inherit' },
+  )
+  console.log(`✅ Notes written to ${notesPath}`)
   console.log(`📝 Review them, then commit: git add ${notesPath} && git commit`)
 }
 

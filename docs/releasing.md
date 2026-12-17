@@ -26,13 +26,13 @@ bun run version:minor   # new features, or any change while below 1.0.0 (0.1.0 -
 bun run version:major   # a change a consumer must act on, from 1.0.0 (1.0.0 -> 2.0.0)
 ```
 
-This bumps package.json, commits it and tags the commit. It then opens a Claude session that writes docs/release-notes/<version>.md from every commit since the last released tag. Read the notes, correct anything a user would misread, and commit them on their own:
+This bumps package.json, commits it and tags the commit. It then runs `claude --print`, which writes docs/release-notes/<version>.md from every commit since the last released tag, unattended. Read the notes, correct anything a user would misread, and commit them on their own:
 
 ```bash
 git add docs/release-notes/0.2.0.md && git commit -m "Write the 0.2.0 release notes"
 ```
 
-If the session fails, the bump and the tag still stand. Write the notes by hand into the same file, in the shape the previous release's notes take.
+If the notes step fails, the bump and the tag still stand. Write the notes by hand into the same file, in the shape the previous release's notes take.
 
 ## 4. Push
 
