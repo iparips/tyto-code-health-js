@@ -5,11 +5,13 @@ updated: 2026-12-17
 
 # Gate Assessment Design: Decisions
 
-The design raised no decision. The build's review parked one.
+The design raised no decision. The build's review parked one, since resolved.
 
-## D9: Keep the lint suppression on the import of the repo's own ESLint? [open, blocking]
+## D9: Keep the lint suppression on the import of the repo's own ESLint? [resolved 2026-12-17]
 
-Blocks the build's sign-off. Nothing else in the build depends on it.
+### Decision
+
+Option 1, keep the suppression. The user.
 
 ### Problem
 

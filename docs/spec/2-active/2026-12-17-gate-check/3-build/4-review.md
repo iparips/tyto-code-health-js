@@ -7,13 +7,13 @@ updated: 2026-12-17
 
 ## Build Review
 
-2026-12-17. Verdict: not ready, one suppression parked for the user as D9; the other five findings are fixed. Read cold against the design, from base ce337ec to 2a65d64 and the fixes on top. Test coverage: [review-test-coverage/1-index.md](review-test-coverage/1-index.md).
+2026-12-17. Verdict: ready. One suppression was parked as D9, which the user resolved to keep it; the other five findings are fixed. Read cold against the design, from base ce337ec to 2a65d64 and the fixes on top. Test coverage: [review-test-coverage/1-index.md](review-test-coverage/1-index.md).
 
 ### Build-1: A lint suppression went in with no decision behind it [parked]
 
 assessment/eslint-rules/eslint-rule-sets.mjs:34 disables no-unsanitized/method for the dynamic import of the repo's ESLint. The handoff does not list it, and no decision in the spec approves it. runner/report-config.mjs:52 holds the same suppression, for the same reason.
 
-Parked: D9 in [../2-design/11-decisions.md](../2-design/11-decisions.md), recommending it stays.
+Parked: D9 in [../2-design/11-decisions.md](../2-design/11-decisions.md), resolved 2026-12-17: the user kept the suppression.
 
 ### Build-2: ESLint notes followed the order the kinds finished in [fixed]
 
@@ -55,13 +55,13 @@ Fixed: one test each, in repo-facts, assessment-markdown and rule-comparison tes
 | Leftovers         | Pass. No TODO, debug output, local path or story number                                                                                                         |
 | Rules             | Build-2 to Build-5. Files within 120 lines; ConfigFileChecks.examine is 21 lines, one Prettier-wrapped literal, left as is                                      |
 | Repo rules        | Not applicable: the repo declares no repo_review_rules doc                                                                                                      |
-| Suppressions      | Build-1, parked. The sdd build review checks this without a repo rules doc                                                                                      |
+| Suppressions      | Build-1, parked; D9 resolved to keep it. Checked by the sdd build review                                                                                        |
 | Line moves        | Pass. The one cleared finding, AssessmentMarkdown.renderTables guard returns, reads more easily; no split-for-length shapes                                     |
 | Gate              | Pass. bun run verify on the final tree: 375 tests, ESLint, Prettier and the bundle check                                                                        |
 
 ### Open Questions
 
-- D9: keep the suppression, or load ESLint with require.
+- None: D9 is resolved.
 
 ### Pre-existing
 
