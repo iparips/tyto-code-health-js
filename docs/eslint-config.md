@@ -43,7 +43,7 @@ Each folder under src is a package, entered through its index.ts. PACKAGES lists
 - A package never imports its own index, which would make a cycle.
 - src/testUtils is exempt: it has no index, and tests import it by path.
 
-A repo without a src folder fails at load. Point readdirSync at the folder that holds its packages, or delete PACKAGES and the no-restricted-imports block.
+A repo without a src folder loads the config with no package names, and its src blocks match nothing. Point every `src` in it at the folder that holds the repo's packages, or delete PACKAGES and the no-restricted-imports block.
 
 ## Components And Hooks
 

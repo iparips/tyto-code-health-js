@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import tseslint from 'typescript-eslint'
 import { FunctionLengthOutsideDescribe } from 'tyto-code-health/eslint'
 import { TEST_FILES } from './test-files.mjs'
@@ -7,8 +7,9 @@ import { TEST_FILES } from './test-files.mjs'
 // docs/eslint-config.md explains each block. Copy it, with test-files.mjs, to the repo root.
 
 // Every folder under src is a package, entered through its index.ts. testUtils is the exception:
-// it has no index, and tests import it by path.
-const PACKAGES = readdirSync(`${import.meta.dirname}/src`, { withFileTypes: true })
+// it has no index, and tests import it by path. src is read where ESLint runs, the repo root, so
+// --assess-settings can load this file from the package.
+const PACKAGES = (existsSync('src') ? readdirSync('src', { withFileTypes: true }) : [])
   .filter((entry) => entry.isDirectory() && entry.name !== 'testUtils')
   .map((entry) => entry.name)
   .join('|')
